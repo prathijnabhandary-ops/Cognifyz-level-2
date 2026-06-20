@@ -1,0 +1,124 @@
+/* Reset and Base Styles */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background-color: #f8f9fa;
+}
+
+/* =========================================
+   Task 2: Responsive Navigation Menu
+   ========================================= */
+.custom-navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: #2c3e50;
+    padding: 15px 30px;
+    color: white;
+    position: relative;
+}
+
+.custom-navbar .logo {
+    font-size: 1.5rem;
+    font-weight: bold;
+    letter-spacing: 1px;
+}
+
+.nav-links {
+    list-style: none;
+    display: flex;
+    gap: 25px;
+}
+
+.nav-links a {
+    color: white;
+    text-decoration: none;
+    font-size: 1.1rem;
+    transition: color 0.3s;
+}
+
+.nav-links a:hover {
+    color: #3498db;
+}
+
+/* Hamburger Icon Styles */
+.hamburger {
+    display: none;
+    flex-direction: column;
+    cursor: pointer;
+    gap: 5px;
+}
+
+.hamburger .bar {
+    width: 25px;
+    height: 3px;
+    background-color: white;
+    transition: all 0.3s ease;
+}
+
+/* =========================================
+   Task 2: Responsive Webpage Design (Media Queries)
+   ========================================= */
+.hero-section {
+    background: linear-gradient(135deg, #3498db, #8e44ad);
+    color: white;
+    text-align: center;
+    padding: 100px 20px;
+}
+
+.hero-content h1 {
+    font-size: 3rem;
+    margin-bottom: 20px;
+}
+
+.hero-content p {
+    font-size: 1.2rem;
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+/* CSS Media Query for Screens Smaller than 768px (Tablets & Mobile) */
+@media (max-width: 768px) {
+    
+    /* Responsive adjustment for Hero section */
+    .hero-content h1 {
+        font-size: 2rem;
+    }
+    
+    .hero-content p {
+        font-size: 1rem;
+    }
+
+    /* Activating the Hamburger Menu */
+    .hamburger {
+        display: flex;
+    }
+
+    /* Collapsing the navigation links into a vertical side menu */
+    .nav-links {
+        position: absolute;
+        top: 100%;
+        left: -100%; /* Hidden off-screen by default */
+        flex-direction: column;
+        background-color: #34495e;
+        width: 100%;
+        text-align: center;
+        transition: left 0.4s ease;
+        padding: 20px 0;
+        z-index: 1000;
+    }
+
+    .nav-links li {
+        margin: 15px 0;
+    }
+
+    /* This class is toggled by JavaScript to show the menu */
+    .nav-links.active {
+        left: 0; 
+    }
+}
